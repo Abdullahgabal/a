@@ -1,16 +1,17 @@
 name: hello-world
+
 on: push
 
 jobs:
   firstjob:
     runs-on: ubuntu-latest
     steps:
-      - name: step1
-        run: echo "Hello World!"
+      - name: Step 1 - Say Hello
+        run: echo "Hello from the first job!"
 
   secondjob:
+    needs: firstjob  
     runs-on: ubuntu-latest
     steps:
-      - name: step2
-        run: echo "Hello World!"
-
+      - name: Step 2 - Say Hello Again
+        run: echo "Hello from the second job!"
